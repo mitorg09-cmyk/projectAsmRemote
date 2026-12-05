@@ -3,7 +3,7 @@
   "tasks": [{
     "label": "nasm-build",
     "type": "shell",
-    "command": "nasm -f elf64 -g -F dwarf -o ${fileDirname}/${fileBasenameNoExtension}.o ${file} && gcc -no-pie -o ${fileDirname}/${fileBasenameNoExtension} ${fileDirname}/${fileBasenameNoExtension}.o",
+    "command": "nasm -f elf64 -g -F dwarf -o ${fileDirname}/${fileBasenameNoExtension}.o ${file} && ld -o ${fileDirname}/${fileBasenameNoExtension} ${fileDirname}/${fileBasenameNoExtension}.o",
     "group": { "kind": "build", "isDefault": true },
     "problemMatcher": []
   }]
