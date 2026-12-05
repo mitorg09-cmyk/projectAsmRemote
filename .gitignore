@@ -1,0 +1,10 @@
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.lst
+build/
+.venv/
+__pycache__/
+.vscode/*.log

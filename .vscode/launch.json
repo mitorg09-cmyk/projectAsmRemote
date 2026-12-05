@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Debug asm (gdb)",
+    "type": "cppdbg",
+    "request": "launch",
+    "program": "${fileDirname}/${fileBasenameNoExtension}",
+    "cwd": "${fileDirname}",
+    "stopAtEntry": true,
+    "MIMode": "gdb",
+    "miDebuggerPath": "/usr/bin/gdb",
+    "setupCommands": [
+      { "text": "set disassembly-flavor intel", "ignoreFailures": true }
+    ],
+    "preLaunchTask": "nasm-build"
+  }]
+}
