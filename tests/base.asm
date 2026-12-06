@@ -2,6 +2,7 @@ global _start
 section .bss
 inpBuff resb 65536
 outBuff resb 65536
+counTable resq 256
 section .data
 fName db "testFile.txt"
 len equ $ - fName
