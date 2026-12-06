@@ -11,3 +11,8 @@ fName db "test.txt" ; Тестовый вариант, потом через а�
 
 section .text
 _start:
+    
+
+_final:
+    mov rax, 60
+    syscall
