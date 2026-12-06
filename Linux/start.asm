@@ -10,6 +10,21 @@ section .data
 fName db "test.txt" ; Тестовый вариант, потом через аргумент программы
 
 section .text
+%macro OpenFile 1 ; Возврат - в RAX файловый дескриптор, ПОРТИТ RCX, R11
+    mov eax, 2
+    mov rdi, %1
+    mov rsi, 0
+    mov edx, 0
+    syscall
+%endmacro
+
+%macro Read65KB ; Возврат в RAX - кол-во прочитанных байтов, ПОРТИТ RCX, R11, В RDI ДОЛЖЕН лежать ф. дескриптор
+    mov eax, 0
+    mov rsi, inpBuff
+    mov edx, 65536
+    syscall
+%endmacro
+
 _start:
     
 
