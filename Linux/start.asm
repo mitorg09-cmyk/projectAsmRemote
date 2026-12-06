@@ -25,6 +25,18 @@ section .text
     syscall
 %endmacro
 
+%macro Write65KB ; Возврат в RAX - сколько байт записано, ПОРТИТ RCX, R11, В RDI ДОЛЖЕН лежать ф. дескриптор
+    mov eax, 1
+    mov rsi, outBuff
+    mov edx, 65536
+    syscall
+%endmacro
+
+%macro CloseFile ; ПОРТИТ RCX, R11, В RDI ДОЛЖЕН лежать ф. дескриптор
+    mov eax, 3
+    syscall
+%endmacro
+
 _start:
     
 
