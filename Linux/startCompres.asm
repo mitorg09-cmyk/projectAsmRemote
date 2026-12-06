@@ -7,7 +7,8 @@ counTable resq 256 ; Ассоциативная таблица счетчико�
 codeTable resq 256 ; Неравномерные коды
 
 section .data
-fName db "test.txt" ; Тестовый вариант, потом через аргумент программы
+fName db "test.txt", 0 ; Тестовый вариант, потом через аргумент программы
+byteCount dq 0 ; Отладка
 
 section .text
 %macro OpenFile 1 ; Возврат - в RAX файловый дескриптор, ПОРТИТ RCX, R11
@@ -20,7 +21,7 @@ section .text
 
 %macro Read65KB 0 ; Возврат в RAX - кол-во прочитанных байтов, ПОРТИТ RCX, R11, В RDI ДОЛЖЕН лежать ф. дескриптор
     mov eax, 0
-    mov rsi, inpBuff
+    ;mov rsi, inpBuff
     mov edx, 65536
     syscall
 %endmacro
@@ -43,24 +44,26 @@ _start:
     mov rdi, rax ; descriptor
 
 xor r8, r8
+mov rsi, inpBuff
+mov r12, counTable
 countingLoop:
     Read65KB ; rax = true byte count
-    cmp eax, 0
+    cmp rax, 0
     jle finishTable
 
     xor edx, edx
     xor ecx, ecx
     count65KB:
-        mov rbx, qword [inpBuff + edx]
+        mov rbx, qword [rsi + rdx]
         mov cl, 8
         count:
             mov r8b, bl
-            add qword [counTable + r8 * 8], 1
+            add qword [r12 + r8 * 8], 1
             shr rbx, 8
-            add edx, 1
+            add rdx, 1
             sub cl, 1
             
-            cmp edx, eax
+            cmp rdx, rax
             jge countingLoop
 
             cmp cl, 0
@@ -69,6 +72,7 @@ countingLoop:
             jmp count
 finishTable:
 CloseFile
+
 
 
 
